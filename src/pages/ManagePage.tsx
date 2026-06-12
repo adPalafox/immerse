@@ -4,6 +4,7 @@ import {
   IMAGE_ACCEPT,
   fileToDisplayUrl,
   fileToSceneUrls,
+  formatImportError,
   isHeicFile,
   isImageFile,
 } from '../lib/imageImport'
@@ -11,6 +12,7 @@ import {
   attachResource,
   createSceneFromUpload,
   isDefaultScene,
+  SceneStorageError,
   updateSceneMeta,
   updateViewerSettings,
 } from '../lib/sceneStore'
@@ -75,8 +77,12 @@ export function ManagePage() {
           )
           upsert(scene)
           setSelectedId(scene.id)
-        } catch {
-          setImportError(`Could not import ${file.name}. Try exporting as JPEG from Photos.`)
+        } catch (err) {
+          setImportError(
+            err instanceof SceneStorageError
+              ? err.message
+              : formatImportError(file.name, err),
+          )
         }
       }
 
@@ -125,8 +131,12 @@ export function ManagePage() {
         upsert(copy)
         setSelectedId(copy.id)
       }
-    } catch {
-      setImportError(`Could not attach ${file.name}.`)
+    } catch (err) {
+      setImportError(
+        err instanceof SceneStorageError
+          ? err.message
+          : formatImportError(file.name, err),
+      )
     } finally {
       setImportStatus(null)
     }

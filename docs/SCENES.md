@@ -5,7 +5,7 @@ Living Balcony View stores built-in scenes in code and user-added scenes in the 
 ## Quick start (UI)
 
 1. Open **Manage scenes** from the gallery.
-2. Drag scenic images onto the drop zone (or click to browse). **iPhone HEIC/HEIF** files are auto-converted to JPEG in the browser.
+2. Drag scenic images onto the drop zone (or click to browse). **iPhone HEIC/HEIF** files are decoded in-browser (native on Safari, WASM elsewhere) and saved as compressed JPEG. If import fails, use Settings → Camera → Formats → **Most Compatible** on iPhone.
 3. Edit title, description, tags, and viewer settings.
 4. Attach optional resources: depth map, time-lapse, panorama, ambient audio, thumbnail.
 5. Use **Preview immersive view** to open the scene.

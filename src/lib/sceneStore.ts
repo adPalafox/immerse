@@ -4,6 +4,13 @@ import { DEFAULT_VIEWER_SETTINGS } from '../types/scene'
 
 const STORAGE_KEY = 'living-balcony-view-scenes'
 
+export class SceneStorageError extends Error {
+  constructor(message: string) {
+    super(message)
+    this.name = 'SceneStorageError'
+  }
+}
+
 function loadCustomScenes(): Scene[] {
   try {
     const raw = localStorage.getItem(STORAGE_KEY)
@@ -16,7 +23,16 @@ function loadCustomScenes(): Scene[] {
 }
 
 function saveCustomScenes(scenes: Scene[]): void {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(scenes))
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(scenes))
+  } catch (e) {
+    if (e instanceof DOMException && e.name === 'QuotaExceededError') {
+      throw new SceneStorageError(
+        'Storage is full. Delete older imported scenes in the sidebar, then try again.',
+      )
+    }
+    throw e
+  }
 }
 
 export function getAllScenes(): Scene[] {
