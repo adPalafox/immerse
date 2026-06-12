@@ -14,8 +14,9 @@ Thumbs.db
 .env.*
 !.env.example
 
-# Dependencies (uncomment when a stack is chosen)
-# node_modules/
+# Dependencies
+node_modules/
+dist/
 # __pycache__/
 # .venv/
 # dist/

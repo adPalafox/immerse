@@ -1,6 +1,20 @@
-# Immerse
+# Immerse — Living Balcony View
 
-Agent-oriented workspace for building Immerse. This README is the **reading index** for humans and coding agents — use it to load only the context a task needs.
+Immersive web app that turns scenic balcony photos into living, shareable views. Built with **Vite + React + TypeScript**.
+
+| Route | Purpose |
+|-------|---------|
+| `/` | Public gallery / landing |
+| `/scene/:id` | Full-screen immersive viewer |
+| `/manage` | Scene library and resource manager |
+
+**Run locally:** `npm install` → `npm run dev` → open the URL shown in the terminal.
+
+**Add scenes:** [docs/SCENES.md](docs/SCENES.md)
+
+---
+
+Agent-oriented workspace index below — for humans and coding agents loading task context.
 
 ## Quick start for agents
 
@@ -28,6 +42,7 @@ Agent-oriented workspace for building Immerse. This README is the **reading inde
 | [docs/adr/](docs/adr/) | Architecture Decision Records | Structural, tech, or boundary changes |
 | [docs/ADR-FORMAT.md](docs/ADR-FORMAT.md) | How to write ADRs | Creating or reviewing an ADR |
 | [docs/CONTEXT-FORMAT.md](docs/CONTEXT-FORMAT.md) | How to maintain the glossary | Adding or editing domain terms |
+| [docs/SCENES.md](docs/SCENES.md) | Adding scenes and assets | New scenic content or resources |
 | [docs/templates/](docs/templates/) | Scaffolds for skills, rules, ADRs | Creating new agent-facing files |
 | [.cursor/rules/](.cursor/rules/) | Persistent Cursor rules | Auto-applied by file pattern |
 | [.cursor/skills/](.cursor/skills/) | Project-local agent skills | Task matches skill description |
