@@ -1,0 +1,14 @@
+---
+description: Core working standards for all Immerse agent tasks
+alwaysApply: true
+---
+
+# Core Standards
+
+- Read [README.md](../../README.md) routing table before loading full docs.
+- Keep changes inside the requested scope; no drive-by refactors.
+- Prefer the smallest correct implementation.
+- Match existing naming, types, and patterns in touched files.
+- Define success criteria before coding; run the smallest check that proves it.
+- Update [CONTEXT.md](../../CONTEXT.md) for new domain terms; add an ADR for major irreversible decisions.
+- Update [README.md](../../README.md) index when adding agent-discoverable artifacts.

@@ -1,0 +1,13 @@
+---
+description: Standards for markdown documentation and agent artifacts
+globs: "**/*.{md,mdc}"
+alwaysApply: false
+---
+
+# Documentation Standards
+
+- **CONTEXT.md** — glossary only; no implementation. Follow [docs/CONTEXT-FORMAT.md](../../docs/CONTEXT-FORMAT.md).
+- **ADRs** — short and decisive. Follow [docs/ADR-FORMAT.md](../../docs/ADR-FORMAT.md). Number sequentially in `docs/adr/`.
+- **README.md** — index rows only; link out for detail. Update tables when adding skills, rules, or ADRs.
+- **Skills** — third-person `description` in frontmatter with trigger terms. Body under 500 lines.
+- **Rules** — one concern per file; under 50 lines when possible.

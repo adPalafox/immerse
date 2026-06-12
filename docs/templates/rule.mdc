@@ -1,0 +1,13 @@
+---
+description: Brief description shown in the rule picker
+globs: "**/*.{ts,tsx}"
+alwaysApply: false
+---
+
+# Rule Title
+
+{Concise, actionable guidance — under 50 lines. One concern per rule.}
+
+```typescript
+// Example: bad vs good pattern
+```
